@@ -4268,8 +4268,22 @@ const BACKEND_TIMEOUT_MS = 20000;
     }
 
 
+    const previousToken = googleIdToken;
+    const previousEmail = previousToken && decodeJwt(previousToken) ? decodeJwt(previousToken).email : '';
+
     googleIdToken =
       response.credential;
+
+    /*
+     * A sign-in token lasts about an hour. When the page has been open longer, ensureFreshToken_ asks Google for a
+     * new one; when it arrives for the same person, just swap it in and let the waiting request carry on.
+     */
+    const incoming = decodeJwt(googleIdToken);
+    if (previousToken && incoming && incoming.email === previousEmail) {
+      const waiting = googleTokenWaiters_.splice(0);
+      waiting.forEach(function(w) { clearTimeout(w.timer); w.resolve(); });
+      return;
+    }
 
 
     /*
@@ -4728,6 +4742,42 @@ const BACKEND_TIMEOUT_MS = 20000;
   /* =====================================================
      JWT DISPLAY DECODER
      ===================================================== */
+
+  /* Sign-in tokens expire after about an hour; a page left open all day needs a fresh one before it talks to the server. */
+  const TOKEN_REFRESH_WAIT_MS = 9000;
+  let googleTokenWaiters_ = [];
+
+  function tokenSecondsLeft_() {
+    const info = googleIdToken ? decodeJwt(googleIdToken) : null;
+    return info && info.exp ? info.exp - Date.now() / 1000 : 1e9;   // no expiry in the token: treat as valid
+  }
+
+  function ensureFreshToken_() {
+
+    if (!googleIdToken || tokenSecondsLeft_() > 120) return Promise.resolve();
+
+    return new Promise(function(resolve, reject) {
+
+      const waiter = { resolve: resolve, reject: reject };
+
+      waiter.timer = setTimeout(function() {
+        const i = googleTokenWaiters_.indexOf(waiter);
+        if (i > -1) googleTokenWaiters_.splice(i, 1);
+        reject(new Error('Your Google sign-in has expired. Please reload the page and sign in again.'));
+      }, TOKEN_REFRESH_WAIT_MS);
+
+      const first = googleTokenWaiters_.length === 0;   // one request asks Google; the others wait for the same answer
+      googleTokenWaiters_.push(waiter);
+
+      if (first) {
+        try {
+          google.accounts.id.prompt();
+        } catch (error) {
+          /* the waiter times out with the message above */
+        }
+      }
+    });
+  }
 
   function decodeJwt(
     token
@@ -8779,6 +8829,15 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   function submitViaJsonp(payload) {
 
+    return ensureFreshToken_().then(function() {
+      if (payload && payload.googleIdToken && googleIdToken) payload.googleIdToken = googleIdToken;
+      return submitViaJsonpRetrying_(payload);
+    });
+
+  }
+
+  function submitViaJsonpRetrying_(payload) {
+
     return submitViaJsonpOnce(payload).catch(function(error) {
 
       if (!jsonpIsRetryable_(payload)) throw error;
@@ -9604,7 +9663,7 @@ const BACKEND_TIMEOUT_MS = 20000;
           : '') +
         '<div class="adm-h">Locations</div>' +
         (cards || '<div class="adm-empty">No locations found.</div>') + un +
-        '<div class="adm-mut adm-mt">A person is shown at the location of their latest check-in; before their first check-in, at the work site they registered. &ldquo;Moved&rdquo; means they checked in at more than one location in the last 14 days.</div>'
+        '<div class="adm-mut adm-mt">A person is shown at the location of their latest check-in; before that, at the work site they registered, and before that, at their supervisor’s location. &ldquo;Moved&rdquo; means they checked in at more than one location in the last 14 days.</div>'
       );
 
     } catch (err) {
@@ -9671,7 +9730,7 @@ const BACKEND_TIMEOUT_MS = 20000;
               '<div class="adm-line"><span class="adm-name">' + admEsc(p.name || p.gmail) + '</span>' +
               '<span class="adm-pill ' + (ADM_STATUS_PILL[p.today] || '') + '">' + admEsc(ADM_STATUS_LABELS[p.today] || '') + (p.today === 'present' && p.todayTime ? ' ' + admEsc(p.todayTime) : '') + '</span></div>' +
               '<div class="adm-mut">' + (p.locationId ? admEsc(p.locationId + (p.locationName ? ' · ' + p.locationName : '')) : 'No location yet') +
-              (p.locationSource === 'registration' ? ' (registered)' : '') + '</div>' +
+              (p.locationSource === 'registration' ? ' (registered)' : (p.locationSource === 'supervisor' ? ' (by supervisor)' : '')) + '</div>' +
               '<div class="adm-mut">' + admEsc(p.userId || 'No User ID yet') + (p.isResident ? ' · resident' : '') + (p.isSupervisor ? ' · supervisor' : '') +
               (p.moved ? ' · <span class="adm-bad">moved</span>' : '') + '</div></button>';
           }).join('') + (res.truncated ? '<div class="adm-empty">Showing the first 200. Narrow the search to see others.</div>' : '')
@@ -9790,7 +9849,7 @@ const BACKEND_TIMEOUT_MS = 20000;
         '<div class="adm-line"><h3>' + admEsc(p.name || p.gmail) + '</h3><button type="button" class="adm-icon-btn" data-sheet-close="1">&#10005;</button></div>' +
         '<div class="adm-mut">' + admEsc(p.userId || 'No User ID yet') + ' · ' + admEsc(p.gmail) + '</div>' +
         '<div class="adm-mt"><b>' + (p.locationId ? admEsc(p.locationId + (p.locationName ? ' · ' + p.locationName : '')) : 'No location yet') + '</b>' +
-        '<div class="adm-mut">' + (p.locationId ? 'From their ' + (p.locationSource === 'check-in' ? 'latest check-in' : 'registered work site') : 'Not checked in and no registered work site') +
+        '<div class="adm-mut">' + (p.locationId ? 'From their ' + (p.locationSource === 'check-in' ? 'latest check-in' : (p.locationSource === 'supervisor' ? 'supervisor’s location, until they check in' : 'registered work site')) : 'Not checked in and no registered work site') +
         (p.supervisor ? ' · Supervisor: ' + admEsc(p.supervisor) : '') + '</div>' +
         (p.seenAt && p.seenAt.length > 1 ? '<div class="adm-mut adm-bad">Checked in at ' + admEsc(p.seenAt.join(', ')) + ' in the last 14 days</div>' : '') + '</div>' +
         '<div class="adm-mt"><span class="adm-pill ' + pillClass + '">' + admEsc(p.status) + '</span> ' +
