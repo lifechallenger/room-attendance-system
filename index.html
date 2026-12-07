@@ -951,11 +951,36 @@ body.adm-no-employee #weekoffInfo { display: none !important; }
 .adm-pill.amber { background: #fef7e0; color: #b06000; }
 .adm-pill.blue { background: #e8f0fe; color: #1a73e8; }
 
+
+.adm-tl { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 8px; }
+.adm-tl i { width: 9px; height: 14px; border-radius: 2px; background: #dadce0; display: block; }
+.adm-tl i.P { background: #81c995; }
+.adm-tl i.L { background: #f9ab00; }
+.adm-tl i.A { background: #d93025; }
+.adm-tl i.V { background: #8ab4f8; }
+.adm-tl i.O, .adm-tl i.x { background: #f1f3f4; }
+.adm-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #5f6368; margin: 2px 2px 10px; }
+.adm-legend i { display: inline-block; width: 9px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: -2px; }
+.adm-meter { height: 8px; border-radius: 4px; background: #f1f3f4; overflow: hidden; margin-top: 6px; }
+.adm-meter b { display: block; height: 100%; background: #f9ab00; }
+.adm-meter b.hi { background: #d93025; }
 .adm-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .adm-name { font-weight: 700; }
 .adm-mut { color: #5f6368; font-size: 13px; }
 .adm-linkish { color: #1a73e8; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
 
+
+/* Taps answer at once: no 300 ms wait, a visible press, and a spinner on anything that is working. */
+button, [role="button"], .adm-tap, .adm-tabs button, .adm-seg button, .adm-chips button, label[for] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):active, .adm-tap:active { transform: scale(.97); filter: brightness(.94); transition: transform .05s, filter .05s; }
+button.is-busy { pointer-events: none; opacity: .8; }
+button.is-busy::after { content: ''; display: inline-block; width: 13px; height: 13px; margin-left: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: fastSpin .7s linear infinite; }
+@keyframes fastSpin { to { transform: rotate(360deg); } }
+#selfToast { position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 99999; max-width: 520px; margin: 0 auto; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; color: #fff; background: #202124; box-shadow: 0 4px 16px rgba(0,0,0,.3); display: none; align-items: center; gap: 10px; }
+#selfToast.show { display: flex; }
+#selfToast.ok { background: #188038; }
+#selfToast.err { background: #c5221f; }
+#selfToast .spin { width: 14px; height: 14px; flex: 0 0 auto; border: 2px solid #fff; border-right-color: transparent; border-radius: 50%; animation: fastSpin .7s linear infinite; }
 .adm-pick { display: flex; gap: 10px; align-items: flex-start; }
 .adm-pick input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; }
 .adm-pick .adm-main { flex: 1; min-width: 0; }
@@ -1017,6 +1042,22 @@ body.adm-no-employee #weekoffInfo { display: none !important; }
 .ct-pill.no { background: #fce8e6; color: #c5221f; }
 .ct-btn { margin-top: 8px; }
 .ct-text { width: 100%; padding: 10px; border: 1px solid #dadce0; border-radius: 8px; font: inherit; }
+.employee-tools-row.row-one { grid-template-columns: 1fr; margin-top: 8px; }
+.gv-badge { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 8px; border-radius: 9px; background: #d93025; color: #fff; font-size: 12px; line-height: 18px; font-weight: 700; }
+.gv-card { border: 1px solid #e8eaed; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; text-align: left; }
+.gv-text { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gv-msg { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #f1f3f4; font-size: 14px; overflow-wrap: anywhere; }
+.gv-msg.me { background: #e8f0fe; }
+.gv-msg b { font-size: 12px; color: #5f6368; margin-right: 6px; }
+.gv-msg.note { background: #fff8e1; }
+.gv-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.gv-check { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 4px; font-size: 14px; }
+.gv-check input { margin-top: 3px; }
+.gv-out { margin-top: 10px; padding: 10px; border-radius: 10px; background: #e6f4ea; font-size: 14px; }
+.gv-grey { background: #f1f3f4; color: #5f6368; }
+.gv-composer { margin-top: 10px; }
+.gv-composer textarea { min-height: 70px; }
+#admTabs button { white-space: nowrap; }
 .ct-label { display: block; font-weight: 600; margin: 10px 0 6px; }
 .ct-summary { background: #f1f3f4; border-radius: 8px; padding: 10px; margin-bottom: 6px; font-size: 14px; }
 .ct-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
@@ -1178,6 +1219,14 @@ body.adm-no-employee #weekoffInfo { display: none !important; }
                 type="button"
                 onclick="openResignationModal()">
           Resignation
+        </button>
+      </div>
+
+      <div class="employee-tools-row row-one">
+        <button class="secondary employee-tool-btn"
+                type="button"
+                onclick="openGrievanceModal()">
+          Raise a Grievance<span id="grievanceBadge" class="gv-badge hidden"></span>
         </button>
       </div>
     </div>
@@ -1502,6 +1551,48 @@ body.adm-no-employee #weekoffInfo { display: none !important; }
     </div>
   </div>
 
+
+
+  <!-- =====================================================
+       GRIEVANCE MODAL
+       ===================================================== -->
+  <div id="grievanceModal"
+       class="modal-backdrop"
+       onclick="backdropClose(event,'grievanceModal')">
+
+    <div class="self-modal">
+
+      <div class="modal-header">
+        <h2 class="modal-title">Grievances</h2>
+        <button class="modal-close" type="button"
+                onclick="closeModal('grievanceModal')">&times;</button>
+      </div>
+
+      <div id="grvListView">
+        <div id="grvIntro" class="detail-empty" style="text-align:left"></div>
+        <button id="grvNewBtn" class="primary" type="button" onclick="startGrievance_()">Raise a new grievance</button>
+        <div id="grvList" class="detail-list" style="margin-top:12px"></div>
+      </div>
+
+      <div id="grvFormView" class="hidden">
+        <label class="ct-label" for="grvCategory">What is it about?</label>
+        <select id="grvCategory" class="ct-text" onchange="grvCategoryChanged_()"></select>
+        <label class="ct-label" for="grvText" style="margin-top:10px">What happened?</label>
+        <textarea id="grvText" class="ct-text" maxlength="1000" rows="6"
+                  placeholder="Describe the problem (at least 15 characters)"></textarea>
+        <label class="ct-label" for="grvDate" style="margin-top:10px">When did it happen? (optional)</label>
+        <input id="grvDate" class="ct-text" type="date">
+        <label class="gv-check"><input id="grvPrivate" type="checkbox"><span>Send this only to the grievance officer, not to my supervisor</span></label>
+        <div id="grvPrivateNote" class="ct-sub"></div>
+        <div id="grvFormMessage" class="form-message"></div>
+        <div class="ct-actions">
+          <button class="secondary" type="button" onclick="cancelGrievance_()">Back</button>
+          <button id="grvSendBtn" class="primary" type="button" onclick="sendGrievance_()">Send</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
 
   <!-- =====================================================
@@ -4370,6 +4461,7 @@ const BACKEND_TIMEOUT_MS = 20000;
     loadSelfServiceBootstrap();
     loadEmployeeSummaryOnly();
     adminCheckAccess_();
+    grvRefreshBadge_();
     // Preload the small active-work site list in parallel so opening the work site
     // assignment form does not wait for a second round trip.
     preloadWorkSiteAssignmentOptions_().catch(function(error) {
@@ -4532,6 +4624,11 @@ const BACKEND_TIMEOUT_MS = 20000;
     if (res.confirmedBySupervisor) html += '<div class="nl-confirmed">&#10003; Location confirmed by your supervisor</div>';
 
     html += '<div class="nl-warn"><b>Please confirm the actual location link with your supervisor before you move.</b></div>';
+
+    if (res.arrival) {
+      html += '<div class="nl-warn"><b>Your supervisor reached the property at ' + applyEsc_(res.arrival.at) + '.</b> Try to mark attendance by ' + applyEsc_(res.arrival.deadline) +
+        ' (' + applyEsc_(res.arrival.graceMinutes) + ' min). Any attempt counts; after that a late punch-in penalty grows with time.</div>';
+    }
 
     if (res.hint) {
       html += '<div class="nl-hint ' + applyEsc_(res.hint.state) + '">' + applyEsc_(res.hint.label) +
@@ -4882,14 +4979,92 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   }
 
+  /*
+   * Previews are worked out from the sheets but only change when the person changes the dates, and the submit
+   * works them out again under a lock, so a repeat of the same preview inside a minute is answered from here.
+   */
+  const previewMemo_ = {};
+
   function selfServiceJsonp(
     action,
     extra
   ) {
 
+    const memoable = /^preview/.test(action);
+    const memoKey = memoable ? action + '|' + JSON.stringify(extra || {}) : '';
+    const hit = memoable ? previewMemo_[memoKey] : null;
+
+    if (hit && Date.now() - hit.at < 60000) return Promise.resolve(hit.res);
+
     return submitViaJsonp(
       Object.assign({}, extra || {}, { action: action, googleIdToken: googleIdToken })
-    );
+    ).then(function(res) {
+      if (memoable && res && res.success) previewMemo_[memoKey] = { at: Date.now(), res: res };
+      return res;
+    });
+
+  }
+
+  /* A message that does not get in the way: a spinner while something is being sent, then the outcome. */
+  let selfToastTimer_ = null;
+
+  function selfToast_(message, kind, working) {
+
+    let el = document.getElementById('selfToast');
+
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'selfToast';
+      el.addEventListener('click', function() { el.classList.remove('show'); });
+      document.body.appendChild(el);
+    }
+
+    clearTimeout(selfToastTimer_);
+    el.className = 'show' + (kind ? ' ' + kind : '');
+    el.innerHTML = (working ? '<span class="spin"></span>' : '') + '<span></span>';
+    el.lastChild.textContent = message;
+
+    if (!working) selfToastTimer_ = setTimeout(function() { el.classList.remove('show'); }, kind === 'err' ? 7000 : 3500);
+
+  }
+
+  /*
+   * Sends a leave, resignation or long leave in the background. The form closes at once, a toast says it is being
+   * sent, and the toast turns into the real result when the server answers. Over JSONP the answer is read directly;
+   * a leave with a proof file (too big for a URL) or a server that does not know the JSONP form yet falls back to the
+   * hidden-form post, confirmed by watching the summary as before.
+   */
+  function fastSubmit_(o) {
+
+    closeModal(o.modalId);
+    selfToast_(o.sending, '', true);
+
+    function legacy() {
+      return postSelfService(o.action, Object.assign({ confirmed: 'true' }, o.payload))
+        .then(function() { return o.confirm ? waitForSelfServiceChange_(o.confirm) : true; })
+        .then(function(ok) { return ok ? { success: true } : { success: false, message: o.unconfirmed }; });
+    }
+
+    const run = o.usePost
+      ? legacy()
+      : selfServiceJsonp(o.action, Object.assign({ confirmed: 'true' }, o.payload)).then(function(res) {
+          if (res && res.success === false && /unknown self-service action/i.test(res.message || '')) return legacy();
+          return res;
+        });
+
+    return run.then(function(res) {
+
+      if (!res || !res.success) throw new Error((res && res.message) || o.unconfirmed);
+
+      selfToast_(o.done(res), 'ok');
+      loadEmployeeSummaryOnly().catch(function() {});
+
+    }).catch(function(error) {
+
+      selfToast_('Not submitted', 'err');
+      alert(error && error.message ? error.message : String(error));
+
+    });
 
   }
 
@@ -6166,134 +6341,41 @@ const BACKEND_TIMEOUT_MS = 20000;
 
     if (!pendingLeave) return;
 
-    const p =
-      pendingLeave;
-
-    const proof =
-      pendingLeaveProof;
-
-    const payload = {
-
-      confirmed: 'true',
-
-      leaveType:
-        p.leaveType,
-
-      startDate:
-        p.startDate,
-
-      endDate:
-        p.endDate,
-
-      proofBase64:
-        proof
-          ? proof.base64
-          : '',
-
-      proofName:
-        proof
-          ? proof.name
-          : '',
-
-      proofMimeType:
-        proof
-          ? proof.mimeType
-          : ''
-
-    };
-
-    const buttons =
-      document.querySelectorAll(
-        '#leaveConfirmView button'
-      );
-
-    buttons.forEach(
-      function(button) {
-        button.disabled = true;
-      }
-    );
+    const p = pendingLeave;
+    const proof = pendingLeaveProof;
 
     const beforeCount =
-      selfServiceConfig &&
-      selfServiceConfig.userSummary
-        ? Number(
-            selfServiceConfig.userSummary
-              .leaveApplicationsThisMonth || 0
-          )
+      selfServiceConfig && selfServiceConfig.userSummary
+        ? Number(selfServiceConfig.userSummary.leaveApplicationsThisMonth || 0)
         : 0;
 
-    postSelfService(
-      'submitLeave',
-      payload
-    )
-      .then(function() {
+    pendingLeave = null;
+    pendingLeaveProof = null;
 
-        return waitForSelfServiceChange_(
-          function() {
-            return (
-              selfServiceConfig &&
-              selfServiceConfig.userSummary &&
-              Number(
-                selfServiceConfig.userSummary
-                  .leaveApplicationsThisMonth || 0
-              ) > beforeCount
-            );
-          }
-        );
-
-      })
-      .then(function(confirmed) {
-
-        closeModal(
-          'leaveModal'
-        );
-
-        pendingLeave = null;
-        pendingLeaveProof = null;
-
-        if (confirmed) {
-
-          alert(
-            p.totalPenalty > 0
-              ? 'Leave application submitted. Applicable penalty: ' +
-                money(p.totalPenalty) +
-                '.'
-              : 'Leave application submitted successfully.'
-          );
-
-        } else {
-
-          alert(
-            'We could not confirm the leave application went through. ' +
-            'Please check "My Summary" below -- this usually means the ' +
-            'dates overlap an existing application, or the cutoff was ' +
-            'exceeded.'
-          );
-
-        }
-
-        buttons.forEach(
-          function(button) {
-            button.disabled = false;
-          }
-        );
-
-      })
-      .catch(function(error) {
-
-        buttons.forEach(
-          function(button) {
-            button.disabled = false;
-          }
-        );
-
-        alert(
-          error && error.message
-            ? error.message
-            : String(error)
-        );
-
-      });
+    fastSubmit_({
+      action: 'submitLeave',
+      modalId: 'leaveModal',
+      usePost: !!proof,
+      payload: {
+        leaveType: p.leaveType,
+        startDate: p.startDate,
+        endDate: p.endDate,
+        proofBase64: proof ? proof.base64 : '',
+        proofName: proof ? proof.name : '',
+        proofMimeType: proof ? proof.mimeType : ''
+      },
+      sending: 'Sending your leave application\u2026',
+      done: function() {
+        return p.totalPenalty > 0
+          ? 'Leave submitted. Penalty: ' + money(p.totalPenalty) + '.'
+          : 'Leave application submitted.';
+      },
+      confirm: function() {
+        return selfServiceConfig && selfServiceConfig.userSummary &&
+          Number(selfServiceConfig.userSummary.leaveApplicationsThisMonth || 0) > beforeCount;
+      },
+      unconfirmed: 'We could not confirm the leave application went through. Please check "My Summary" below -- this usually means the dates overlap an existing application, or the cutoff was exceeded.'
+    });
 
   }
 
@@ -6516,128 +6598,37 @@ const BACKEND_TIMEOUT_MS = 20000;
 
     if (!pendingResignation) return;
 
-    const p =
-      pendingResignation;
-
-    const detail =
-      document.getElementById(
-        'resignationConfirmView'
-      ).dataset.detailReason || '';
-
-    const reason =
-      document.getElementById(
-        'reasonCategory'
-      ).value;
-
-    const buttons =
-      document.querySelectorAll(
-        '#resignationConfirmView button'
-      );
-
-    buttons.forEach(
-      function(button) {
-        button.disabled = true;
-      }
-    );
+    const p = pendingResignation;
+    const detail = document.getElementById('resignationConfirmView').dataset.detailReason || '';
+    const reason = document.getElementById('reasonCategory').value;
 
     const beforeStatus =
-      selfServiceConfig &&
-      selfServiceConfig.userSummary
-        ? String(
-            selfServiceConfig.userSummary
-              .resignationStatus || 'None'
-          )
+      selfServiceConfig && selfServiceConfig.userSummary
+        ? String(selfServiceConfig.userSummary.resignationStatus || 'None')
         : 'None';
 
-    postSelfService(
-      'submitResignation',
-      {
-        confirmed: 'true',
-        resignationDate:
-          p.resignationDate,
-        reasonCategory:
-          reason,
-        detailedReason:
-          detail
-      }
-    )
-      .then(function() {
+    pendingResignation = null;
 
-        return waitForSelfServiceChange_(
-          function() {
-            const afterStatus =
-              selfServiceConfig &&
-              selfServiceConfig.userSummary
-                ? String(
-                    selfServiceConfig.userSummary
-                      .resignationStatus || 'None'
-                  )
-                : 'None';
-
-            return (
-              afterStatus !== beforeStatus &&
-              afterStatus.toLowerCase() === 'pending'
-            );
-          }
-        );
-
-      })
-      .then(function(confirmed) {
-
-        closeModal(
-          'resignationModal'
-        );
-
-        pendingResignation = null;
-
-        if (confirmed) {
-
-          alert(
-            p.penalty > 0
-              ? 'Resignation application submitted. Applicable penalty: ' +
-                money(p.penalty) +
-                '.'
-              : 'Resignation application submitted successfully.'
-          );
-
-        } else {
-
-          alert(
-            'We could not confirm the resignation application went ' +
-            'through. Please check "My Summary" below -- this usually ' +
-            'means you already have an active resignation application.'
-          );
-
-        }
-
-        buttons.forEach(
-          function(button) {
-            button.disabled = false;
-          }
-        );
-
-      })
-      .catch(function(error) {
-
-        buttons.forEach(
-          function(button) {
-            button.disabled = false;
-          }
-        );
-
-        alert(
-          error && error.message
-            ? error.message
-            : String(error)
-        );
-
-      });
+    fastSubmit_({
+      action: 'submitResignation',
+      modalId: 'resignationModal',
+      payload: { resignationDate: p.resignationDate, reasonCategory: reason, detailedReason: detail },
+      sending: 'Sending your resignation\u2026',
+      done: function() {
+        return p.penalty > 0
+          ? 'Resignation submitted. Penalty: ' + money(p.penalty) + '.'
+          : 'Resignation submitted.';
+      },
+      confirm: function() {
+        const after = selfServiceConfig && selfServiceConfig.userSummary
+          ? String(selfServiceConfig.userSummary.resignationStatus || 'None')
+          : 'None';
+        return after !== beforeStatus && after.toLowerCase() === 'pending';
+      },
+      unconfirmed: 'We could not confirm the resignation application went through. Please check "My Summary" below -- this usually means you already have an active resignation application.'
+    });
 
   }
-
-  /* =====================================================
-     LONG LEAVE
-     ===================================================== */
 
   function openLongLeaveModal() {
 
@@ -6770,33 +6761,28 @@ const BACKEND_TIMEOUT_MS = 20000;
   }
 
   function submitLongLeaveConfirmed() {
+
     if (!pendingLongLeave) return;
 
     const p = pendingLongLeave;
     const detail = document.getElementById('longLeaveConfirmView').dataset.detailReason || '';
     const reason = document.getElementById('longLeaveReason').value;
-    const buttons = document.querySelectorAll('#longLeaveConfirmView button');
-    buttons.forEach(function(button) { button.disabled = true; });
 
-    postSelfService('submitLongLeave', {
-      confirmed: 'true',
-      startDate: p.startDate,
-      endDate: p.endDate,
-      reasonCategory: reason,
-      detailedReason: detail
-    })
-      .then(function() {
-        closeModal('longLeaveModal');
-        pendingLongLeave = null;
-        alert(p.penalty > 0
-          ? 'Long leave application submitted. Applicable penalty: ' + money(p.penalty) + '.'
-          : 'Long leave application submitted successfully.');
-        buttons.forEach(function(button) { button.disabled = false; });
-      })
-      .catch(function(error) {
-        buttons.forEach(function(button) { button.disabled = false; });
-        alert(error && error.message ? error.message : String(error));
-      });
+    pendingLongLeave = null;
+
+    fastSubmit_({
+      action: 'submitLongLeave',
+      modalId: 'longLeaveModal',
+      payload: { startDate: p.startDate, endDate: p.endDate, reasonCategory: reason, detailedReason: detail },
+      sending: 'Sending your long leave application\u2026',
+      done: function() {
+        return p.penalty > 0
+          ? 'Long leave submitted. Penalty: ' + money(p.penalty) + '.'
+          : 'Long leave application submitted.';
+      },
+      unconfirmed: 'The long leave application could not be submitted.'
+    });
+
   }
 
   function postSelfService(
@@ -9186,7 +9172,9 @@ const BACKEND_TIMEOUT_MS = 20000;
 
     const list = document.getElementById('contestList');
 
-    list.innerHTML = '<div class="detail-empty">Loading...</div>';
+    /* What was shown last time appears at once; the fresh list replaces it when it arrives. */
+    if (contestItems.length) renderContestList_();
+    else list.innerHTML = '<div class="detail-empty">Loading...</div>';
 
     selfServiceJsonp('getMyPenalties').then(function(res) {
 
@@ -9309,14 +9297,17 @@ const BACKEND_TIMEOUT_MS = 20000;
       return;
     }
 
-    contestBusy = true;
+    /* Show it as under review straight away; it is sent in the background and put back if the server refuses. */
+    const item = contestSelected;
+    const previous = item.contest;
+    item.contest = { id: '', status: 'Pending', remark: '' };
 
-    const button = document.getElementById('contestSendBtn');
-    button.disabled = true;
-    setFormMessage('contestFormMessage', 'Sending...', '');
+    cancelContest_();
+    renderContestList_();
+    selfToast_('Contest sent for review.', 'ok');
 
     selfServiceJsonp('submitPenaltyContest', {
-      key: contestSelected.key,
+      key: item.key,
       reason: reason
     }).then(function(res) {
 
@@ -9324,20 +9315,14 @@ const BACKEND_TIMEOUT_MS = 20000;
         throw new Error((res && res.message) || 'Could not send your contest.');
       }
 
-      button.disabled = false;
-      cancelContest_();
       loadContestList_();
 
     }).catch(function(error) {
 
-      contestBusy = false;
-      button.disabled = false;
-
-      setFormMessage(
-        'contestFormMessage',
-        error && error.message ? error.message : 'Could not send your contest.',
-        'error'
-      );
+      item.contest = previous || null;
+      renderContestList_();
+      selfToast_('Contest not sent', 'err');
+      alert(error && error.message ? error.message : 'Could not send your contest.');
 
     });
 
@@ -9368,6 +9353,327 @@ const BACKEND_TIMEOUT_MS = 20000;
 
 
   /* =====================================================
+     GRIEVANCES (employee)
+     ===================================================== */
+
+  let grvItems = [];
+  let grvMeta = { categories: [], maxOpen: 5, minLength: 15, escalateDays: 3, ackHours: 24 };
+  let grvBusy = false;
+  let grvLastDraft = null;
+
+  function grvId_() { return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  function grvSeen_() { try { return JSON.parse(localStorage.getItem('grvSeen') || '{}'); } catch (e) { return {}; } }
+
+  function grvSig_(item) { return item.status + '|' + (item.thread || []).length; }
+
+  /* A dot on the button when something changed that the employee has not looked at yet. */
+  function grvBadge_(items) {
+
+    const seen = grvSeen_();
+    let n = 0;
+
+    items.forEach(function(item) {
+      const answered = item.status !== 'Received' || (item.thread || []).some(function(t) { return t.by !== 'You'; });
+      if (answered && seen[item.id] !== grvSig_(item)) n++;
+    });
+
+    const el = document.getElementById('grievanceBadge');
+    if (!el) return;
+    el.textContent = n ? String(n) : '';
+    el.classList.toggle('hidden', !n);
+
+  }
+
+  function grvMarkSeen_() {
+    const seen = {};
+    grvItems.forEach(function(item) { if (!item.pending) seen[item.id] = grvSig_(item); });
+    try { localStorage.setItem('grvSeen', JSON.stringify(seen)); } catch (e) { /* not kept */ }
+    grvBadge_([]);
+  }
+
+  /* Only people who have raised a grievance ask for updates at start, so everyone else pays nothing for this. */
+  function grvRefreshBadge_() {
+
+    try { if (!localStorage.getItem('grvEver')) return; } catch (e) { return; }
+
+    selfServiceJsonp('getMyGrievances').then(function(res) {
+      if (res && res.success) grvBadge_(res.items || []);
+    }).catch(function() { /* the dot is optional */ });
+
+  }
+
+  function openGrievanceModal() {
+
+    if (!googleIdToken) return;
+
+    closeAllModals();
+    document.getElementById('grievanceModal').classList.add('show');
+
+    cancelGrievance_();
+    loadGrievances_();
+
+  }
+
+  function loadGrievances_() {
+
+    const list = document.getElementById('grvList');
+
+    if (grvItems.length) renderGrievances_();
+    else list.innerHTML = '<div class="detail-empty">Loading...</div>';
+
+    selfServiceJsonp('getMyGrievances').then(function(res) {
+
+      if (!res || !res.success) throw new Error((res && res.message) || 'Could not load your grievances.');
+
+      grvItems = res.items || [];
+      grvMeta = { categories: res.categories || [], maxOpen: res.maxOpen, minLength: res.minLength || 15, escalateDays: res.escalateDays, ackHours: res.ackHours };
+
+      document.getElementById('grvIntro').innerHTML =
+        'Tell us if something is wrong. Your supervisor or a grievance handler looks first and should reply within ' + admEsc(res.ackHours) +
+        ' hours. If it is not solved in ' + admEsc(res.escalateDays) + ' days it goes to the grievance officer. ' +
+        'For anything about safety or harassment, choose that topic: only the grievance officer sees it.';
+
+      renderGrievances_();
+      grvMarkSeen_();
+
+    }).catch(function(error) {
+
+      list.innerHTML = '<div class="detail-empty">' + admEsc(error && error.message ? error.message : 'Could not load your grievances.') + '</div>';
+
+    });
+
+  }
+
+  function grvStatusPill_(item) {
+
+    const s = item.status;
+    const cls = s === 'Resolved' || s === 'Closed' ? 'ok' : (s === 'Withdrawn' ? 'gv-grey' : '');
+    const label = item.pending ? 'Sending' : (s === 'Resolved' ? 'Resolved: please confirm' : s);
+
+    return '<span class="ct-pill ' + cls + '">' + admEsc(label) + '</span>';
+
+  }
+
+  function renderGrievances_() {
+
+    const list = document.getElementById('grvList');
+
+    if (!grvItems.length) {
+      list.innerHTML = '<div class="detail-empty">You have not raised any grievance.</div>';
+      return;
+    }
+
+    list.innerHTML = grvItems.map(function(item, index) {
+
+      const where = item.status === 'Received' || item.status === 'In review'
+        ? (item.withOfficer ? 'With the grievance officer' : 'With your supervisor or handler')
+        : '';
+
+      const thread = (item.thread || []).map(function(t) {
+        return '<div class="gv-msg' + (t.by === 'You' ? ' me' : '') + '"><b>' + admEsc(t.by) + ' · ' + admEsc(t.at) + '</b><div>' + admEsc(t.text) + '</div></div>';
+      }).join('');
+
+      let actions = '';
+
+      if (item.pending) {
+        actions = '';
+      } else if (item.canRate) {
+        actions =
+          '<div class="gv-out"><b>What was done</b><div>' + admEsc(item.resolution) + '</div>' +
+          (item.rateUntil ? '<div class="ct-sub">Please answer by ' + admEsc(item.rateUntil) + '. If we hear nothing it closes then.</div>' : '') + '</div>' +
+          '<div class="gv-actions"><button type="button" class="secondary ct-btn" data-grv-solved="' + index + '">It is solved</button>' +
+          (item.canReopen ? '<button type="button" class="secondary ct-btn" data-grv-reopen="' + index + '">Not solved</button>' : '') + '</div>' +
+          (item.canReopen ? '' : '<div class="ct-sub">This was reopened ' + item.reopenCount + ' times. Please speak to the grievance officer.</div>');
+      } else if (item.canMessage) {
+        actions = '<div class="gv-actions"><button type="button" class="secondary ct-btn" data-grv-message="' + index + '">Add a message</button>' +
+          '<button type="button" class="secondary ct-btn" data-grv-withdraw="' + index + '">Withdraw</button></div>';
+      }
+
+      return '<div class="gv-card" data-grv="' + admEsc(item.id) + '">' +
+        '<div class="ct-line"><b>' + admEsc(item.category) + '</b>' + grvStatusPill_(item) + '</div>' +
+        '<div class="ct-sub">' + admEsc(item.pending ? 'Sending...' : item.id) + ' · ' + admEsc(item.submittedAt) + (item.confidential ? ' · Private' : '') + '</div>' +
+        (where ? '<div class="ct-sub"><b>' + where + '</b></div>' : '') +
+        '<div class="gv-text">' + admEsc(item.description) + '</div>' +
+        thread + actions +
+        '<div class="gv-composer hidden" id="grvComposer' + index + '"><textarea class="ct-text" id="grvComposerText' + index + '" maxlength="1000" placeholder=""></textarea>' +
+        '<div class="gv-actions"><button type="button" class="secondary ct-btn" data-grv-cancel="' + index + '">Cancel</button>' +
+        '<button type="button" class="primary ct-btn" data-grv-send="' + index + '">Send</button></div></div>' +
+        '</div>';
+
+    }).join('');
+
+  }
+
+  function startGrievance_(draft) {
+
+    const select = document.getElementById('grvCategory');
+
+    select.innerHTML = '<option value="">Choose&hellip;</option>' +
+      grvMeta.categories.map(function(c) { return '<option value="' + admEsc(c.name) + '">' + admEsc(c.name) + '</option>'; }).join('');
+
+    document.getElementById('grvText').value = draft ? draft.description : '';
+    document.getElementById('grvDate').value = draft ? (draft.incidentDate || '') : '';
+    document.getElementById('grvPrivate').checked = !!(draft && draft.confidential);
+    if (draft) select.value = draft.category;
+
+    grvCategoryChanged_();
+    setFormMessage('grvFormMessage', '', '');
+
+    document.getElementById('grvListView').classList.add('hidden');
+    document.getElementById('grvFormView').classList.remove('hidden');
+
+  }
+
+  function grvCategoryChanged_() {
+
+    const name = document.getElementById('grvCategory').value;
+    const cat = grvMeta.categories.filter(function(c) { return c.name === name; })[0];
+    const box = document.getElementById('grvPrivate');
+    const locked = !!(cat && cat.confidential);
+
+    if (locked) { if (!box.disabled) box.setAttribute('data-auto', box.checked ? '' : '1'); box.checked = true; }
+    else if (box.disabled && box.getAttribute('data-auto') === '1') box.checked = false;   // it was ticked for them, not by them
+    box.disabled = locked;
+    document.getElementById('grvPrivateNote').textContent = locked ? 'This topic is always private: only the grievance officer will see it.' : '';
+
+  }
+
+  function cancelGrievance_() {
+
+    grvBusy = false;
+    document.getElementById('grvFormView').classList.add('hidden');
+    document.getElementById('grvListView').classList.remove('hidden');
+
+  }
+
+  function sendGrievance_() {
+
+    if (grvBusy) return;
+
+    const category = document.getElementById('grvCategory').value;
+    const description = document.getElementById('grvText').value.trim();
+    const incidentDate = document.getElementById('grvDate').value;
+    const confidential = document.getElementById('grvPrivate').checked;
+
+    if (!category) { setFormMessage('grvFormMessage', 'Please choose what it is about.', 'error'); return; }
+    if (description.length < grvMeta.minLength) { setFormMessage('grvFormMessage', 'Please describe it in at least ' + grvMeta.minLength + ' characters.', 'error'); return; }
+
+    const draft = { category: category, description: description, incidentDate: incidentDate, confidential: confidential };
+    const temp = { id: '', category: category, description: description, status: 'Received', confidential: confidential, submittedAt: 'just now', ts: Date.now(), thread: [], pending: true };
+
+    /* It appears in the list at once; it is sent in the background and taken back, with the text kept, if the server refuses. */
+    grvItems.unshift(temp);
+    cancelGrievance_();
+    renderGrievances_();
+    selfToast_('Sending your grievance...', '', true);
+
+    selfServiceJsonp('submitGrievance', Object.assign({ requestId: grvId_() }, draft)).then(function(res) {
+
+      if (!res || !res.success) throw new Error((res && res.message) || 'Could not send your grievance.');
+
+      try { localStorage.setItem('grvEver', '1'); } catch (e) { /* optional */ }
+      selfToast_(res.duplicate ? 'Already received.' : 'Received. Reference ' + res.id, 'ok');
+      loadGrievances_();
+
+    }).catch(function(error) {
+
+      grvItems = grvItems.filter(function(x) { return x !== temp; });
+      renderGrievances_();
+      selfToast_('Not sent', 'err');
+      startGrievance_(draft);
+      setFormMessage('grvFormMessage', error && error.message ? error.message : 'Could not send your grievance.', 'error');
+
+    });
+
+  }
+
+  function grvOpenComposer_(index, placeholder) {
+
+    const box = document.getElementById('grvComposer' + index);
+    if (!box) return;
+
+    box.classList.remove('hidden');
+    const text = document.getElementById('grvComposerText' + index);
+    text.placeholder = placeholder;
+    text.value = '';
+    text.focus();
+
+  }
+
+  function grvAct_(action, payload, optimistic, done) {
+
+    const snapshot = JSON.stringify(grvItems);
+
+    if (optimistic) { optimistic(); renderGrievances_(); }
+
+    selfServiceJsonp(action, payload).then(function(res) {
+
+      if (!res || !res.success) throw new Error((res && res.message) || 'Could not do that.');
+
+      selfToast_(done || res.message || 'Done.', 'ok');
+      loadGrievances_();
+
+    }).catch(function(error) {
+
+      grvItems = JSON.parse(snapshot);
+      renderGrievances_();
+      selfToast_('Not done', 'err');
+      alert(error && error.message ? error.message : 'Could not do that.');
+
+    });
+
+  }
+
+  function grvListClick_(e) {
+
+    const t = e.target;
+    let el;
+
+    if ((el = t.closest('[data-grv-message]'))) return grvOpenComposer_(el.getAttribute('data-grv-message'), 'Your message');
+    if ((el = t.closest('[data-grv-reopen]'))) return grvOpenComposer_(el.getAttribute('data-grv-reopen'), 'What is still wrong? (at least 5 characters)');
+    if ((el = t.closest('[data-grv-cancel]'))) { document.getElementById('grvComposer' + el.getAttribute('data-grv-cancel')).classList.add('hidden'); return; }
+
+    if ((el = t.closest('[data-grv-withdraw]'))) {
+      const item = grvItems[Number(el.getAttribute('data-grv-withdraw'))];
+      if (!item || !window.confirm('Withdraw this grievance?')) return;
+      return grvAct_('withdrawGrievance', { id: item.id }, function() { item.status = 'Withdrawn'; item.canMessage = false; item.canWithdraw = false; }, 'Grievance withdrawn.');
+    }
+
+    if ((el = t.closest('[data-grv-solved]'))) {
+      const item = grvItems[Number(el.getAttribute('data-grv-solved'))];
+      if (!item) return;
+      return grvAct_('rateGrievance', { id: item.id, satisfied: true }, function() { item.status = 'Closed'; item.canRate = false; }, 'Thank you. The grievance is closed.');
+    }
+
+    if ((el = t.closest('[data-grv-send]'))) {
+
+      const index = Number(el.getAttribute('data-grv-send'));
+      const item = grvItems[index];
+      const text = (document.getElementById('grvComposerText' + index) || {}).value || '';
+      if (!item) return;
+
+      const reopening = !!item.canRate;
+
+      if (text.trim().length < (reopening ? 5 : 3)) { alert(reopening ? 'Please tell us what is still wrong.' : 'Please write your message.'); return; }
+
+      if (reopening) {
+        return grvAct_('rateGrievance', { id: item.id, satisfied: false, text: text.trim() }, function() { item.status = 'In review'; item.canRate = false; item.withOfficer = true; item.thread.push({ by: 'You', at: 'just now', text: text.trim() }); }, 'Reopened. It has gone to the grievance officer.');
+      }
+
+      return grvAct_('messageGrievance', { id: item.id, text: text.trim(), requestId: grvId_() }, function() { item.thread.push({ by: 'You', at: 'just now', text: text.trim() }); }, 'Your message was added.');
+
+    }
+
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const list = document.getElementById('grvList');
+    if (list) list.addEventListener('click', grvListClick_);
+  });
+
+
+  /* =====================================================
      ADMIN PORTAL
      The server decides who is an admin (Admin_Users sheet) on every
      request; this code only shows or hides the UI. All figures come
@@ -9379,8 +9685,11 @@ const BACKEND_TIMEOUT_MS = 20000;
     tab: 'home',
     shift: 'Day',
     wfShift: 'Total',
+    rpDays: 30,
+    rpView: 'people',
     apKind: 'resignation',
     apStatus: 'Pending',
+    gvStatus: 'Open',
     sitesView: 'qr',
     pf: { q: '', locationId: '', status: 'all' },
     home: null,
@@ -9424,7 +9733,7 @@ const BACKEND_TIMEOUT_MS = 20000;
     return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
   }
 
-  function admCall(action, extra) {
+  function admFetch_(action, extra) {
     return selfServiceJsonp(action, extra).then(function(res) {
       if (!res || res.success !== true) {
         const err = new Error((res && res.message) || 'Request failed.');
@@ -9433,6 +9742,110 @@ const BACKEND_TIMEOUT_MS = 20000;
       }
       return res;
     });
+  }
+
+  /*
+   * Reads are kept. Asking again answers at once with what was last seen (this tab session) while the fresh answer
+   * is fetched behind it; if it differs and the person is still on the same screen, that screen draws itself again
+   * from the fresh copy. A copy fetched in the last 3 seconds is used as it is, so the redraw does not ask again.
+   * Anything that writes drops the kept copies, so nobody is shown what they have just changed.
+   */
+  const ADM_READS_ = /^admin(Home|People|LivePresence|WorkforceSummary|RepeatOffenders|ListApprovals|ListContests|QrLabels|ListLocations|WorkforceOptions|ListGrievances)$/;
+  const admMemory_ = {};
+
+  function admStoreKey_() {
+    try {
+      const claims = JSON.parse(atob(String(googleIdToken).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return 'admc:' + String(claims.email || claims.sub || '') + ':';
+    } catch (e) { return 'admc:?:'; }
+  }
+
+  function admEntryGet_(key) {
+    if (admMemory_[key]) return admMemory_[key];
+    try {
+      const raw = sessionStorage.getItem(admStoreKey_() + key);
+      if (raw) { admMemory_[key] = JSON.parse(raw); return admMemory_[key]; }
+    } catch (e) { /* no storage: memory only */ }
+    return null;
+  }
+
+  function admEntryPut_(key, res) {
+    const entry = { at: Date.now(), res: res };
+    admMemory_[key] = entry;
+    try {
+      const text = JSON.stringify(entry);
+      if (text.length < 250000) sessionStorage.setItem(admStoreKey_() + key, text);
+    } catch (e) { /* storage full or blocked: memory is enough */ }
+  }
+
+  function admCacheClear_() {
+    Object.keys(admMemory_).forEach(function(k) { delete admMemory_[k]; });
+    try {
+      const prefix = admStoreKey_();
+      Object.keys(sessionStorage).forEach(function(k) { if (k.indexOf(prefix) === 0) sessionStorage.removeItem(k); });
+    } catch (e) { /* ignore */ }
+  }
+
+  function admPeek(action, extra) {
+    const hit = ADM_READS_.test(action) ? admEntryGet_(action + '|' + JSON.stringify(extra || {})) : null;
+    return hit ? hit.res : null;
+  }
+
+  function admCall(action, extra, redraw) {
+
+    if (!ADM_READS_.test(action)) {
+      return admFetch_(action, extra).then(function(res) {
+        if (/^admin(EditPerson|AddWorkforce|DecideApproval|DecideContest|PenaltyAction|ConfirmLocation|ChallengeLocation|RespondGrievance)$/.test(action)) admCacheClear_();
+        return res;
+      });
+    }
+
+    const key = action + '|' + JSON.stringify(extra || {});
+    const hit = admEntryGet_(key);
+
+    if (hit && Date.now() - hit.at < 3000) return Promise.resolve(hit.res);
+
+    const tabThen = adm.tab;
+    const fetching = admFetch_(action, extra).then(function(res) {
+      admEntryPut_(key, res);
+      return res;
+    });
+
+    if (!hit) return fetching;
+
+    fetching.then(function(fresh) {
+      if (JSON.stringify(fresh) !== JSON.stringify(hit.res) && redraw && adm.tab === tabThen) redraw();
+    }).catch(function() { /* the copy on screen stays */ });
+
+    return Promise.resolve(hit.res);
+  }
+
+  /* Warms the other screens behind the one being shown, one at a time, so a tap on any tab is instant. */
+  let admPrefetchTimer_ = null;
+
+  function admPrefetch_() {
+
+    const f = admFeatures();
+    const jobs = [
+      ['adminHome', undefined],
+      ['adminPeople', { q: '', locationId: '', status: 'all' }],
+      ['adminListApprovals', { kind: 'resignation', status: 'Pending' }],
+      ['adminQrLabels', undefined]
+    ];
+    if (f.workforce) jobs.push(['adminWorkforceSummary', { shift: 'Total' }]);
+    if (f.repeat) jobs.push(['adminRepeatOffenders', { days: 30 }]);
+    if (!adm.access || !adm.access.isAdmin) jobs.length = 0;   // grievance handlers have no admin screens to warm
+    if (adm.access && adm.access.grievance) jobs.push(['adminListGrievances', { status: 'Open' }]);
+
+    clearTimeout(admPrefetchTimer_);
+
+    (function next() {
+      const job = jobs.shift();
+      if (!job) return;
+      admCall(job[0], job[1]).catch(function() {}).then(function() {
+        admPrefetchTimer_ = setTimeout(next, 250);
+      });
+    })();
   }
 
   function admToast(message, isError) {
@@ -9467,10 +9880,14 @@ const BACKEND_TIMEOUT_MS = 20000;
 
     selfServiceJsonp('adminWhoAmI').then(function(res) {
 
-      if (res && res.success && res.isAdmin) {
+      /* Grievance handlers have a list of their own: someone can be one without being an admin, and an admin is not one by default. */
+      if (res && res.success && (res.isAdmin || res.grievance)) {
         adm.access = res;
         const btn = document.getElementById('adminOpenBtn');
         if (btn) btn.classList.remove('hidden');
+
+        /* Warm the portal's first screen while the person is still on the home page. */
+        if (res.isAdmin) setTimeout(function() { admCall('adminHome').catch(function() {}); }, 1500);
 
         if (res.isEmployee === false) {
           document.body.classList.add('adm-no-employee');
@@ -9493,12 +9910,17 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   function admBuildTabs() {
     const f = admFeatures();
-    const tabs = [['home', 'Home'], ['people', 'People'], ['sites', 'Locations']];
+    const g = adm.access && adm.access.grievance;
+    const gLabel = 'Grievances' + (g && g.actionable ? ' ' + g.actionable : '');
+    let tabs = [['home', 'Home'], ['people', 'People'], ['sites', 'Locations']];
     if (f.presence) tabs.push(['presence', 'Presence']);
     if (f.workforce) tabs.push(['workforce', 'Workforce']);
+    if (f.repeat) tabs.push(['repeat', 'Repeat']);
     if (f.penalties) tabs.push(['penalties', 'Penalties']);
     tabs.push(['approvals', 'Approvals']);
-    if (!tabs.some(function(t) { return t[0] === adm.tab; })) adm.tab = 'home';
+    if (g) tabs.push(['grievances', gLabel]);
+    if (adm.access && !adm.access.isAdmin) tabs = [['grievances', gLabel]];   // a grievance handler who is not an admin sees only this
+    if (!tabs.some(function(t) { return t[0] === adm.tab; })) adm.tab = tabs[0][0];   // the first tab: Home for admins, Grievances for a handler who is not one
     document.getElementById('admTabs').className = 'adm-tabs' + (tabs.length > 5 ? ' many' : '');
     document.getElementById('admTabs').innerHTML = tabs.map(function(t) {
       return '<button type="button" data-tab="' + t[0] + '"' + (t[0] === adm.tab ? ' class="active"' : '') + '>' + t[1] + '</button>';
@@ -9507,11 +9929,14 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   function admOpen() {
     if (!adm.access) return;
-    document.getElementById('admRole').textContent = adm.access.role + (adm.access.canWrite || adm.access.role === 'Supervisor' ? '' : ' · read only');
+    document.getElementById('admRole').textContent = adm.access.isAdmin
+      ? adm.access.role + (adm.access.canWrite || adm.access.role === 'Supervisor' ? '' : ' · read only')
+      : 'Grievance ' + (adm.access.grievance ? adm.access.grievance.level.toLowerCase() : 'handler');
     admBuildTabs();
     document.getElementById('admOverlay').classList.remove('hidden');
     document.body.classList.add('adm-open');
     admShowTab(adm.tab || 'home');
+    setTimeout(admPrefetch_, 400);
   }
 
   function admClose() {
@@ -9539,7 +9964,9 @@ const BACKEND_TIMEOUT_MS = 20000;
     else if (tab === 'presence') admPresence();
     else if (tab === 'penalties') admPenalties();
     else if (tab === 'workforce') admWorkforce();
+    else if (tab === 'repeat') admRepeat();
     else if (tab === 'approvals') admApprovals();
+    else if (tab === 'grievances') admGrievances();
     else if (tab === 'sites') admSites();
 
   }
@@ -9622,7 +10049,7 @@ const BACKEND_TIMEOUT_MS = 20000;
 
     try {
 
-      const o = await admCall('adminHome');
+      const o = await admCall('adminHome', undefined, admHome);
       if (adm.tab !== 'home') return;
       adm.home = o;
 
@@ -9699,7 +10126,7 @@ const BACKEND_TIMEOUT_MS = 20000;
   async function admPeople() {
 
     if (!adm.home) {
-      try { adm.home = await admCall('adminHome'); } catch (err) { /* the filter just has no location list */ }
+      try { adm.home = await admCall('adminHome', undefined, admHome); } catch (err) { /* the filter just has no location list */ }
       if (adm.tab !== 'people') return;
     }
     admPeopleFrame();
@@ -9715,7 +10142,7 @@ const BACKEND_TIMEOUT_MS = 20000;
     try {
 
       const f = adm.pf;
-      const res = await admCall('adminPeople', { q: f.q, locationId: f.locationId, status: f.status });
+      const res = await admCall('adminPeople', { q: f.q, locationId: f.locationId, status: f.status }, admPeopleLoad);
       if (adm.tab !== 'people' || !document.getElementById('admPeopleList')) return;
 
       const c = res.counts;
@@ -10311,7 +10738,7 @@ const BACKEND_TIMEOUT_MS = 20000;
 
     try {
 
-      const res = await admCall('adminWorkforceSummary', { shift: adm.wfShift });
+      const res = await admCall('adminWorkforceSummary', { shift: adm.wfShift }, admWorkforce);
       if (adm.tab !== 'workforce') return;
 
       const a = res.accuracy;
@@ -10357,6 +10784,100 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   }
 
+  /* ---------- Repeat offenders ---------- */
+
+  function admRpPerson_(p) {
+
+    const levelClass = p.level === 'Chronic' ? 'red' : (p.level === 'Repeat' ? 'amber' : 'blue');
+    const riskClass = p.riskLabel === 'High' ? 'red' : (p.riskLabel === 'Medium' ? 'amber' : 'green');
+    const trendMark = p.trend === 'Worsening' ? ' <span class="adm-bad">&#8599; worse</span>' : (p.trend === 'Improving' ? ' <span class="adm-good">&#8600; better</span>' : '');
+
+    const cells = p.timeline.split('').map(function(c) {
+      return '<i class="' + (c === '-' ? 'x' : c) + '"></i>';
+    }).join('');
+
+    const stats = [];
+    if (p.lateDays) stats.push('<span><b>' + p.lateDays + '</b> late' + (p.avgLate ? ' (avg ' + p.avgLate + ' min)' : '') + '</span>');
+    if (p.leaveDays) stats.push('<span><b>' + p.leaveDays + '</b> leave</span>');
+    if (p.missedDays) stats.push('<span class="adm-bad"><b>' + p.missedDays + '</b> missed</span>');
+    if (p.lateArrivals) stats.push('<span><b>' + p.lateArrivals + '</b> late to property</span>');
+    if (p.rate !== null) stats.push('<span><b>' + p.rate + '%</b> turned up</span>');
+
+    return '<div class="adm-card">' +
+      '<div class="adm-line"><span class="adm-name">' + admEsc(p.name) + '</span>' +
+      (p.level ? '<span class="adm-pill ' + levelClass + '">' + (p.level === 'Rising' ? 'Rising risk' : p.level) + '</span>' : '<span class="adm-pill green">Fine</span>') + '</div>' +
+      '<div class="adm-mut">' + (p.role === 'Supervisor' ? 'Supervisor' : admEsc(p.supervisor || 'No supervisor')) +
+      (p.shift ? ' &middot; ' + admEsc(p.shift) : '') + '</div>' +
+      (p.flags.length ? '<div class="adm-chips" style="margin:6px 0 0">' + p.flags.map(function(f) { return '<span class="adm-pill amber">' + admEsc(f) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="adm-stats">' + (stats.join('') || '<span>No issues</span>') + '</div>' +
+      '<div class="adm-tl">' + cells + '</div>' +
+      '<div class="adm-sub"><span class="adm-pill ' + riskClass + '">' + p.risk + '% chance of a late or missed day</span>' + trendMark +
+      (p.streak > 1 ? ' &middot; <b>' + p.streak + '</b> in a row' : '') + '</div>' +
+      '</div>';
+  }
+
+  function admRpTeam_(t) {
+    return '<div class="adm-card"><div class="adm-line"><span class="adm-name">' + admEsc(t.supervisor) + '</span>' +
+      '<span class="adm-pill ' + (t.flaggedRate >= 40 ? 'red' : (t.flaggedRate >= 20 ? 'amber' : 'green')) + '">' + t.flagged + ' of ' + t.size + ' flagged</span></div>' +
+      '<div class="adm-meter"><b class="' + (t.flaggedRate >= 40 ? 'hi' : '') + '" style="width:' + Math.min(100, t.flaggedRate) + '%"></b></div>' +
+      '<div class="adm-stats"><span><b>' + t.lateRate + '%</b> of days late</span><span><b>' + t.missedRate + '%</b> missed</span><span><b>' + t.leave + '</b> leave days</span></div></div>';
+  }
+
+  async function admRepeat() {
+
+    const views = [['people', 'Workforce'], ['supervisors', 'Supervisors'], ['teams', 'Teams']];
+
+    admBody(
+      '<div class="adm-seg">' + [14, 30, 60].map(function(d) {
+        return '<button type="button" data-rp-days="' + d + '"' + (adm.rpDays === d ? ' class="active"' : '') + '>' + d + ' days</button>';
+      }).join('') + '</div>' +
+      '<div class="adm-seg">' + views.map(function(v) {
+        return '<button type="button" data-rp-view="' + v[0] + '"' + (adm.rpView === v[0] ? ' class="active"' : '') + '>' + v[1] + '</button>';
+      }).join('') + '</div><div id="admRpBox"><div class="adm-empty">Loading&hellip;</div></div>'
+    );
+
+    try {
+
+      const res = await admCall('adminRepeatOffenders', { days: adm.rpDays }, admRepeat);
+      if (adm.tab !== 'repeat') return;
+
+      const s = res.summary;
+      let html = '<div class="adm-grid">' +
+        '<div class="adm-card"><div class="adm-k">Chronic</div><div class="adm-v adm-bad">' + s.chronic + '</div></div>' +
+        '<div class="adm-card"><div class="adm-k">Repeat</div><div class="adm-v">' + s.repeat + '</div></div>' +
+        '<div class="adm-card"><div class="adm-k">Watch</div><div class="adm-v">' + s.watch + '</div></div>' +
+        '<div class="adm-card"><div class="adm-k">Supervisors flagged</div><div class="adm-v">' + s.supervisors + '</div></div></div>';
+
+      html += '<div class="adm-note">Late = punched in more than ' + res.graceMinutes + ' min after the shift start. ' +
+        'Leave counts once it is more than two days a month. Missed = no scan and no leave filed. Rising risk = not a repeat offender yet, but getting worse. Last ' + res.days + ' days, ' +
+        admNiceDate(res.from) + ' to ' + admNiceDate(res.to) + '.</div>';
+
+      if (adm.rpView === 'teams') {
+        html += res.teams.length ? res.teams.map(admRpTeam_).join('') : '<div class="adm-empty">No teams yet.</div>';
+      } else {
+
+        html += '<div class="adm-legend"><span><i style="background:#81c995"></i>On time</span><span><i style="background:#f9ab00"></i>Late</span>' +
+          '<span><i style="background:#d93025"></i>Missed</span><span><i style="background:#8ab4f8"></i>Leave</span><span><i style="background:#f1f3f4"></i>Off</span></div>';
+
+        const list = res.people.filter(function(p) {
+          if (adm.rpView === 'supervisors' && p.role !== 'Supervisor') return false;
+          if (adm.rpView === 'people' && p.role === 'Supervisor') return false;
+          return !!p.level;
+        });
+
+        html += list.length ? list.map(admRpPerson_).join('') : '<div class="adm-empty">Nobody is a repeat offender in this period.</div>';
+      }
+
+      document.getElementById('admRpBox').innerHTML = html;
+
+    } catch (err) {
+      const box = document.getElementById('admRpBox');
+      if (box) box.innerHTML = '<div class="adm-empty">Could not load.</div>';
+      admFail(err);
+    }
+
+  }
+
   /* ---------- Approvals ---------- */
 
   const admApItems = {};
@@ -10377,7 +10898,7 @@ const BACKEND_TIMEOUT_MS = 20000;
 
       if (adm.apKind === 'contest') return admContestList();
 
-      const res = await admCall('adminListApprovals', { kind: adm.apKind, status: adm.apStatus });
+      const res = await admCall('adminListApprovals', { kind: adm.apKind, status: adm.apStatus }, admApprovals);
       if (adm.tab !== 'approvals') return;
 
       const canWrite = adm.access && adm.access.canWrite;
@@ -10496,6 +11017,162 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   }
 
+  /* ---------- Grievances (handlers: Grievance_Admins, not Admin_Users) ---------- */
+
+  const admGvItems = {};
+
+  function admGvPill_(x) {
+    const cls = x.status === 'Resolved' || x.status === 'Closed' ? 'green' : (x.status === 'Withdrawn' ? '' : 'amber');
+    return '<span class="adm-pill ' + cls + '">' + admEsc(x.status) + '</span>';
+  }
+
+  async function admGrievances() {
+
+    const g = adm.access && adm.access.grievance;
+
+    admBody(
+      '<div class="adm-seg">' +
+      '<button type="button" data-gv-status="Open"' + (adm.gvStatus === 'Open' ? ' class="active"' : '') + '>Open</button>' +
+      '<button type="button" data-gv-status="Done"' + (adm.gvStatus === 'Done' ? ' class="active"' : '') + '>Done</button></div>' +
+      (g ? '<div class="adm-note">You are a grievance ' + admEsc(g.level.toLowerCase()) + (g.locations && g.locations.length ? ' for ' + admEsc(g.locations.join(', ')) : '') + '.' +
+        (g.level === 'Handler' ? ' Confidential grievances go to the grievance officer and are not shown here.' : '') + '</div>' : '') +
+      '<div id="admGvBox"><div class="adm-empty">Loading&hellip;</div></div>'
+    );
+
+    try {
+
+      const res = await admCall('adminListGrievances', { status: adm.gvStatus }, admGrievances);
+      if (adm.tab !== 'grievances') return;
+
+      if (g) { g.actionable = res.counts.actionable; g.open = res.counts.open; }
+      const tabBtn = document.querySelector('#admTabs button[data-tab="grievances"]');
+      if (tabBtn) tabBtn.textContent = 'Grievances' + (res.counts.actionable ? ' ' + res.counts.actionable : '');
+
+      Object.keys(admGvItems).forEach(function(k) { delete admGvItems[k]; });
+
+      const summary = adm.gvStatus === 'Open'
+        ? '<div class="adm-sub">' + res.counts.open + ' open · ' + res.counts.actionable + ' for you to answer' + (res.counts.overdue ? ' · <span class="adm-bad">' + res.counts.overdue + ' late</span>' : '') + '</div>'
+        : '';
+
+      const html = res.items.length
+        ? res.items.map(function(x) {
+
+            admGvItems[x.id] = x;
+
+            const late = x.status === 'Received' || x.status === 'In review';
+            const badges = [
+              x.confidential ? '<span class="adm-pill red">Confidential</span>' : '',
+              x.autoEscalated ? '<span class="adm-pill amber">Moved up: not solved in time</span>' : (x.level === 'Officer' && late && !x.confidential ? '<span class="adm-pill amber">With the officer</span>' : ''),
+              x.overdue ? '<span class="adm-pill red">Past the resolve date</span>' : (x.ackOverdue ? '<span class="adm-pill red">No reply yet, late</span>' : ''),
+              x.reopenCount ? '<span class="adm-pill amber">Reopened ' + x.reopenCount + '×</span>' : ''
+            ].join(' ');
+
+            const thread = x.thread.map(function(t) {
+              const label = t.action === 'Submitted' ? '' : '<div class="gv-msg' + (t.visible ? '' : ' note') + (t.role === 'Employee' ? ' me' : '') + '"><b>' + (t.visible ? '' : 'Internal note · ') + admEsc(t.by) + ' · ' + admEsc(t.at) + '</b><div>' + admEsc(t.text) + '</div></div>';
+              return label;
+            }).join('');
+
+            return '<div class="adm-card">' +
+              '<div class="adm-line"><b>' + admEsc(x.name || x.userId) + '</b>' + admGvPill_(x) + '</div>' +
+              '<div class="adm-mut">' + admEsc(x.id) + ' · ' + admEsc(x.userId) + ' · ' + admEsc(x.locationName || x.locationId || 'No location') + (x.supervisor ? ' · Supervisor ' + admEsc(x.supervisor) : '') + '</div>' +
+              '<div class="adm-mt"><b>' + admEsc(x.category) + '</b> ' + badges + '</div>' +
+              '<div class="gv-text">' + admEsc(x.description) + '</div>' +
+              (x.incidentDate ? '<div class="adm-mut">It happened on ' + admNiceDate(x.incidentDate) + '</div>' : '') +
+              '<div class="adm-mut adm-mt">Raised ' + admEsc(x.submittedAt) + (late ? ' · reply due ' + admEsc(x.ackDue) + ' · solve by ' + admEsc(x.resolveDue) : '') +
+              (x.handledBy ? ' · last handled by ' + admEsc(x.handledBy) : '') + '</div>' +
+              thread +
+              (x.status === 'Resolved' ? '<div class="adm-mut adm-mt">Waiting for the employee to confirm or reopen it.</div>' : '') +
+              (x.canAct ? '<div class="adm-row2"><button type="button" class="adm-btn ok" data-gv-respond="' + admEsc(x.id) + '">Answer</button></div>'
+                : (late ? '<div class="adm-mut adm-mt">With the grievance officer: you can read it, not answer it.</div>' : '')) +
+              '</div>';
+
+          }).join('')
+        : '<div class="adm-empty">Nothing ' + (adm.gvStatus === 'Open' ? 'open.' : 'here yet.') + '</div>';
+
+      document.getElementById('admGvBox').innerHTML = summary + html;
+
+    } catch (err) {
+      const box = document.getElementById('admGvBox');
+      if (box) box.innerHTML = '<div class="adm-empty">' + admEsc(err.message || 'Could not load.') + '</div>';
+      admFail(err);
+    }
+
+  }
+
+  function admGvOpen(id) {
+
+    const x = admGvItems[id];
+    if (!x) return;
+
+    adm.requestId = admNewId();
+
+    const options = [['reply', 'Reply to the employee']];
+    if (x.status === 'Received') options.push(['inreview', 'Mark as in review']);
+    if (x.status !== 'Resolved') options.push(['resolve', 'Mark as resolved']);
+    options.push(['close', 'Close without a solution']);
+    if (x.canEscalate) options.push(['escalate', 'Pass to the grievance officer']);
+
+    admOpenSheet(
+      '<div class="adm-line"><h3>Answer ' + admEsc(x.id) + '</h3><button type="button" class="adm-icon-btn" data-sheet-close="1">&#10005;</button></div>' +
+      '<div class="adm-mut">' + admEsc(x.name || x.userId) + ' · ' + admEsc(x.category) + '</div>' +
+      '<select id="admGvAction" class="adm-select adm-mt">' + options.map(function(o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>' +
+      '<textarea id="admGvReply" class="adm-textarea adm-mt" placeholder="Message to the employee"></textarea>' +
+      '<textarea id="admGvNote" class="adm-textarea adm-mt" placeholder="Internal note (the employee never sees this)"></textarea>' +
+      '<div id="admSheetMsg" class="adm-bad adm-mt"></div>' +
+      '<div class="adm-row2"><button type="button" class="adm-btn alt" data-sheet-close="1">Cancel</button>' +
+      '<button type="button" id="admConfirmBtn" class="adm-btn ok" data-confirm-gv="' + admEsc(x.id) + '">Send</button></div>'
+    );
+
+    const select = document.getElementById('admGvAction');
+    const reply = document.getElementById('admGvReply');
+    const note = document.getElementById('admGvNote');
+
+    function hints() {
+      const a = select.value;
+      reply.placeholder = a === 'resolve' ? 'What was done (the employee reads this and confirms)' :
+        (a === 'close' ? 'Why it is closed (the employee reads this)' : (a === 'escalate' ? 'Message to the employee (optional)' : 'Message to the employee'));
+      note.placeholder = a === 'escalate' ? 'Note for the grievance officer (required)' : 'Internal note (the employee never sees this)';
+    }
+
+    select.addEventListener('change', hints);
+    hints();
+
+  }
+
+  async function admGvSubmit(id) {
+
+    if (adm.busy) return;
+
+    const action = document.getElementById('admGvAction').value;
+    const reply = document.getElementById('admGvReply').value.trim();
+    const note = document.getElementById('admGvNote').value.trim();
+    const msg = document.getElementById('admSheetMsg');
+
+    if (action === 'reply' && reply.length < 3) { msg.textContent = 'Please write your reply.'; return; }
+    if ((action === 'resolve' || action === 'close') && reply.length < 5) { msg.textContent = 'Please write at least 5 characters for the employee.'; return; }
+    if (action === 'escalate' && note.length < 3) { msg.textContent = 'Please add a note for the grievance officer.'; return; }
+
+    adm.busy = true;
+    const btn = document.getElementById('admConfirmBtn');
+    btn.disabled = true;
+
+    try {
+
+      const res = await admCall('adminRespondGrievance', { requestId: adm.requestId, id: id, step: action, reply: reply, note: note });
+
+      adm.requestId = null;
+      admCloseSheet();
+      admToast(res.message || 'Done.');
+      admGrievances();
+
+    } catch (err) {
+      adm.busy = false;
+      btn.disabled = false;
+      msg.textContent = err.message;
+    }
+
+  }
+
   /* ---------- wiring ---------- */
 
   /* ---------- Sites: QR labels and location check ---------- */
@@ -10533,7 +11210,7 @@ const BACKEND_TIMEOUT_MS = 20000;
 
   async function admQrLabels() {
     const box = admSitesFrame('qr');
-    const res = await admCall('adminQrLabels');
+    const res = await admCall('adminQrLabels', undefined, admQrLabels);
     if (adm.tab !== 'sites' || adm.sitesView !== 'qr') return;
     adm.qrLabels = res.labels || [];
     const cards = adm.qrLabels.map(function(l, i) {
@@ -10606,7 +11283,7 @@ const BACKEND_TIMEOUT_MS = 20000;
   }
   async function admLocationCheck() {
     const box = admSitesFrame('loc');
-    const res = await admCall('adminListLocations');
+    const res = await admCall('adminListLocations', undefined, admLocationCheck);
     if (adm.tab !== 'sites' || adm.sitesView !== 'loc') return;
     adm.locations = res.locations || [];
     box.innerHTML =
@@ -10984,10 +11661,14 @@ const BACKEND_TIMEOUT_MS = 20000;
     if ((el = t.closest('[data-shift-pick]'))) { adm.shift = el.getAttribute('data-shift-pick'); return admPresence(); }
     if (t.closest('[data-refresh]')) return admPresence();
     if (t.closest('[data-pen-search]')) return admPenSearch();
+    if ((el = t.closest('[data-rp-days]'))) { adm.rpDays = Number(el.getAttribute('data-rp-days')); return admRepeat(); }
+    if ((el = t.closest('[data-rp-view]'))) { adm.rpView = el.getAttribute('data-rp-view'); return admRepeat(); }
     if ((el = t.closest('[data-wf-shift]'))) { adm.wfShift = el.getAttribute('data-wf-shift'); return admWorkforce(); }
     if ((el = t.closest('[data-ap-kind]'))) { adm.apKind = el.getAttribute('data-ap-kind'); return admApprovals(); }
     if ((el = t.closest('[data-ap-status]'))) { adm.apStatus = el.getAttribute('data-ap-status'); return admApprovals(); }
     if ((el = t.closest('[data-decide]'))) return admDecideOpen(el.getAttribute('data-decide'), el.getAttribute('data-app'));
+    if ((el = t.closest('[data-gv-status]'))) { adm.gvStatus = el.getAttribute('data-gv-status'); return admGrievances(); }
+    if ((el = t.closest('[data-gv-respond]'))) return admGvOpen(el.getAttribute('data-gv-respond'));
 
     if ((el = t.closest('[data-wf]'))) {
       const more = el.querySelector('.adm-wfmore');
@@ -11062,6 +11743,8 @@ const BACKEND_TIMEOUT_MS = 20000;
       if ((el = e.target.closest('[data-confirm-contest]'))) {
         return admContestSubmit(el.getAttribute('data-confirm-contest'), el.getAttribute('data-app'), Number(el.getAttribute('data-max')));
       }
+
+      if ((el = e.target.closest('[data-confirm-gv]'))) return admGvSubmit(el.getAttribute('data-confirm-gv'));
 
       if ((el = e.target.closest('[data-confirm-decide]'))) {
         return admDecideSubmit(el.getAttribute('data-confirm-decide'), el.getAttribute('data-app'));
